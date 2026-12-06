@@ -57,6 +57,15 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .rules{background:var(--panel);border:1px solid var(--line);border-inline-start:5px solid var(--amber);border-radius:14px;padding:18px 20px}
 .rules ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
 .rules li::marker{color:var(--amber);font-weight:700}
+.rules li.danger{list-style:none;margin-inline-start:-22px;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--red-l);border:2px solid var(--red);animation:dzglow 1.6s ease-in-out infinite}
+.dz-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;position:relative;animation:dzshake 2.4s ease-in-out infinite}
+.dz-ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--red);animation:dzring 1.6s ease-out infinite}
+.dz-ic svg{width:24px;height:24px}
+.dz-t{display:block;font-family:Cairo,sans-serif;color:var(--red);font-size:17px;margin-bottom:2px}
+.dz-s{display:block;margin-top:6px;color:var(--red);font-family:Cairo,sans-serif}
+@keyframes dzring{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes dzshake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}80%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}}
+@keyframes dzglow{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}}
 .tkrule{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--red-l);border:1px solid var(--red)}
 .tkrule>svg{color:var(--red);margin-top:4px}
 .tkrule b{font-family:Cairo,sans-serif;color:var(--red)}
@@ -76,7 +85,7 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
     <li>يجب أن يستخدم العميل صيغة الخطاب المعتمدة، ثم يصدّق الخطاب من البوابة الإلكترونية التابعة للغرفة التجارية، مع التأكد من أن التصديق واضح ومقروء.</li>
     <li><b>إرسال المستندات:</b> بعد تصديق الخطاب، يرسل العميل نسخة منه عبر المحادثة عن طريق المنصة، ويرفق نسخة من السجل التجاري ساري الصلاحية يظهر فيه أسماء المدراء. وفي حال كان الخطاب المصدّق موقّعًا من غير المدراء المنصوص عليهم في السجل التجاري، يجب إرفاق تفويض معتمد من الغرفة التجارية من قِبل صاحب الصلاحية.</li>
     <li>يجب التحقق من أن البريد الإلكتروني الجديد غير مستخدم مسبقًا في المنصة، وتحديدًا غير مسجل كمستخدم.</li>
-    <li>في حال أتمّ العميل الربط مع هيئة الزكاة والضريبة والجمارك (المرحلة الثانية: الربط والتكامل) وأصدر فواتير مبيعات، فلا يمكن حذف هذه الفواتير؛ لأنها تُرسَل إلى منصة «فاتورة» بشكل لحظي، وحذف الفاتورة الإلكترونية بعد إصدارها مخالفة نظامية.</li>
+    <li class="danger"><span class="dz-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><div><b class="dz-t">6. تنويه مهم جدًا: تحقّق من هذه النقطة قبل أي خطوة</b>في حال أتمّ العميل الربط مع هيئة الزكاة والضريبة والجمارك (المرحلة الثانية: الربط والتكامل) وأصدر فواتير مبيعات، فلا يمكن حذف هذه الفواتير؛ لأنها تُرسَل إلى منصة «فاتورة» بشكل لحظي، وحذف الفاتورة الإلكترونية بعد إصدارها مخالفة نظامية.<strong class="dz-s">إذا كان العميل قد أتمّ الربط وأصدر فواتير، فلا يمكن المتابعة في خطوات حذف البيانات أدناه.</strong></div></li>
   </ol></div>
   <div class="tkrule">
     <svg class="i" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg>
