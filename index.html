@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسار حذف البيانات وتغيير الإيميل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، عملي، مرجع للموظف أثناء المحادثة
+   IDEA: شلال قرار ثابت ينزل من السؤال إلى فرعَي نعم/لا حتى الإجراء
+   PICTURE: شجرة كل حالة كاملة ظاهرة، فروع متجاورة متصلة بخطوط
+   COLOUR and TYPE: بنفسجي رِواء + تركواز + كهرماني على #F5F9F9؛ Cairo للعناوين وIBM Plex Sans Arabic للنص
+   LAYOUT: شريط عنوان بنفسجي، شرائح تنقّل للحالات، شجرة لكل حالة، تذييل القسم */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F9F9,#0f1516);--panel:light-dark(#fff,#172021);--ink:light-dark(#1f2a2b,#e6eeee);--mute:light-dark(#5b6b6c,#9fb0b1);--line:light-dark(#cfdcdc,#2f3d3e);
+--purple:#653165;--pur-t:light-dark(#653165,#d9a6d9);--pur-l:light-dark(#EFE5EF,#2c1d2c);--teal:#00A4A6;--teal-d:light-dark(#007e80,#3cc6c8);--teal-l:light-dark(#D9F2F2,#123334);
+--amber:light-dark(#BA7517,#e0a14a);--amber-l:light-dark(#FAEEDA,#33270f);--red:light-dark(#A32D2D,#e57373);--red-l:light-dark(#FCEBEB,#331818);--green:light-dark(#3B6D11,#8fc95a);--green-l:light-dark(#EAF3DE,#1c2a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.cairo{font-family:Cairo,'IBM Plex Sans Arabic',sans-serif;line-height:1.3;margin:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{background:var(--purple);color:#fff;border-bottom:5px solid var(--teal);padding:clamp(24px,4vw,40px) 0}
+.hdr h1{font-size:clamp(24px,4vw,34px);font-weight:800;text-wrap:balance}
+.hdr p{margin:8px 0 0;opacity:.85;max-width:66ch}
+.nav{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;min-height:40px;border-radius:999px;background:var(--teal-l);color:var(--teal-d);font-weight:600;font-size:14px;text-decoration:none}
+.chip:hover{background:var(--teal);color:#fff}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<header class="hdr"><div class="wrap">
+  <h1>مسار طلبات حذف البيانات وتغيير الإيميل الرئيسي</h1>
+  <p>حدّد حالة العميل، ثم تتبّع الأسئلة من الأعلى إلى الأسفل باتجاه «نعم» أو «لا» حتى تصل إلى الإجراء المطلوب.</p>
+</div></header>
+<nav class="nav" aria-label="أقسام الصفحة"><div class="wrap">
+  <a class="chip" href="#rules">نقاط مهمة</a>
+  <a class="chip" href="#case1">الحالة الأولى: حذف البيانات فقط</a>
+  <a class="chip" href="#case2">الحالة الثانية: تغيير الإيميل فقط</a>
+  <a class="chip" href="#case3">الحالة الثالثة: تغيير مع حذف / نقل الملكية</a>
+  <a class="chip" href="#inv">حذف الفواتير</a>
+</div></nav>
+
+<style>
+.sec{padding:32px 0 8px}
+.sec>h2{font-size:24px;font-weight:700;color:var(--pur-t);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sec>.sub{margin:0 0 18px;color:var(--mute)}
+.rules{background:var(--panel);border:1px solid var(--line);border-inline-start:5px solid var(--amber);border-radius:14px;padding:18px 20px}
+.rules ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.rules li::marker{color:var(--amber);font-weight:700}
+.qrbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--teal-l);color:var(--teal-d)}
+.qrbanner p{margin:0;flex:1 1 280px;color:var(--ink)}
+.qrbanner b{font-family:Cairo,sans-serif;color:var(--teal-d)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{background:#008d8f}
+</style>
+<main class="wrap">
+<section class="sec" id="rules">
+  <h2><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>نقاط مهمة قبل رفع الطلب</h2>
+  <div class="rules"><ol>
+    <li>يجب تقديم الخطاب بالنص المعتمد دون تعديل أو حذف أي جزء منه.</li>
+    <li>يجب أن يكون التوقيع من مالك المنشأة كما هو مذكور في السجل التجاري الحالي، أو من أحد المدراء المفوضين رسميًا والمذكورين في نفس السجل.</li>
+    <li>يجب التأكد من وضوح كود الهيئة في الخطاب، بحيث يكون مقروءًا بوضوح.</li>
+    <li>يجب التحقق من أن البريد الإلكتروني الجديد غير مستخدم مسبقًا في المنصة، وتحديدًا غير مسجل كمستخدم.</li>
+  </ol></div>
+  <div class="qrbanner">
+    <svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <p><b>ردود سريعة جاهزة:</b> لهذه الحالات ردود سريعة بالعربية والإنجليزية. داخل المحادثة اكتب <kbd>/</kbd> ثم ابحث باسم الرد (مثل: تغيير)، واختر نسخة (AR) أو (EN). ملف الردود السريعة هو المرجع لنصوصها.</p>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/1rnUH9_MxW3TWzqNzVJdiSH9AE3U1gHnpN2uBnJBQFGA/edit?gid=0#gid=0&amp;range=A31:A34" target="_blank" rel="noopener">مرجع الردود السريعة</a>
+  </div>
+</section>
+
+<style>
+.tree{overflow-x:auto;padding-bottom:6px}
+.n{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.n h3{font-size:16.5px;font-weight:700;display:flex;gap:8px;align-items:flex-start}
+.n h3 svg{margin-top:2px}
+.n .hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.n ul,.n ol{margin:6px 0 0;padding-inline-start:20px;display:grid;gap:5px;font-size:15px}
+.n.q{border-color:var(--purple);background:var(--pur-l)}.n.q h3{color:var(--pur-t)}
+.n.step{border-color:var(--teal)}.n.step h3{color:var(--teal-d)}
+.n.ok{border-color:var(--green);background:linear-gradient(var(--green-l),var(--panel) 75%)}.n.ok h3{color:var(--green)}
+.n.stop{border-color:var(--red);background:linear-gradient(var(--red-l),var(--panel) 75%)}.n.stop h3{color:var(--red)}
+.n.docs{border-color:var(--amber);background:linear-gradient(var(--amber-l),var(--panel) 75%)}.n.docs h3{color:var(--amber)}
+.lbl{font-family:Cairo,sans-serif;font-weight:700;font-size:14px;color:var(--pur-t);margin:12px 0 2px;display:flex;align-items:center;gap:6px}
+.lbl svg{width:17px;height:17px}
+.docsbox{background:var(--panel);border:1px dashed var(--amber);border-radius:10px;padding:8px 12px;margin-top:4px}
+.qr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 12px;border-radius:10px;background:var(--teal-l);color:var(--teal-d);font-size:14px;text-decoration:none}
+.qr:hover{background:var(--teal);color:#fff}.qr:hover b{color:#fff}
+.qr b{font-family:Cairo,sans-serif;color:var(--teal-d)}
+.qr svg{width:17px;height:17px}
+kbd{display:inline-block;min-width:24px;text-align:center;padding:0 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--panel);color:var(--ink);font:600 14px/1.5 system-ui,sans-serif;direction:ltr}
+.link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--pur-t)}
+/* الوصلات */
+.down{width:2px;height:22px;background:var(--line);margin:0 auto}
+.br{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:18px;position:relative;padding-top:22px}
+.br::before{content:"";position:absolute;top:0;inset-inline:25%;height:2px;background:var(--line)}
+.b{position:relative;padding-top:20px}
+.b::before{content:"";position:absolute;top:-22px;inset-inline-start:50%;width:2px;height:22px;background:var(--line)}
+.tag{position:absolute;top:-12px;inset-inline-start:50%;transform:translateX(50%);display:inline-flex;align-items:center;gap:4px;padding:2px 12px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:700;font-size:13px;color:#fff;z-index:1;white-space:nowrap}
+.tag svg{width:15px;height:15px}
+.tag.yes{background:var(--green)}.tag.no{background:var(--red)}
+.tree>.n:first-child{max-width:640px;margin-inline:auto}
+@media(max-width:760px){
+ .br{grid-template-columns:minmax(0,1fr);padding-top:0;gap:0}
+ .br::before{display:none}
+ .b{padding-top:30px;padding-inline-start:16px;border-inline-start:2px solid var(--line);margin-inline-start:10px}
+ .b::before{display:none}
+ .tag{top:10px;inset-inline-start:16px;transform:none}
+ .tree>.n:first-child{max-width:none}
+}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.5vw,24px);margin-top:4px}
+</style>
+<section class="sec" id="case1">
+  <h2><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>الحالة الأولى: حذف بيانات الحساب دون تغيير المستخدم الرئيسي</h2>
+  <p class="sub">العميل يريد تصفير الحساب مع بقاء الإيميل الرئيسي نفسه.</p>
+  <div class="case"><div class="tree" data-root="c1q1"></div></div>
+</section>
+<section class="sec" id="case2">
+  <h2><svg class="i" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>الحالة الثانية: تغيير المستخدم الرئيسي بدون حذف بيانات الحساب</h2>
+  <p class="sub">العميل يريد تحديث الإيميل الرئيسي فقط مع بقاء جميع البيانات.</p>
+  <div class="case"><div class="tree" data-root="c2s"></div></div>
+</section>
+<section class="sec" id="case3">
+  <h2><svg class="i" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>الحالة الثالثة: تغيير المستخدم الرئيسي مع حذف بيانات الحساب / نقل الملكية</h2>
+  <p class="sub">العميل يريد تغيير الإيميل وحذف البيانات، وقد يكون الطلب بهدف نقل ملكية الحساب لشخص آخر.</p>
+  <div class="case"><div class="tree" data-root="c3q1"></div></div>
+</section>
+<section class="sec" id="inv">
+  <h2><svg class="i" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>إذا سأل العميل عن حذف الفواتير</h2>
+  <p class="sub">طلب حذف أو تعديل فاتورة مبيعات صادرة.</p>
+  <div class="case"><div class="tree" data-root="inv"></div></div>
+</section>
+</main>
+
+<style>
+.ftr{margin-top:40px;padding:22px 0;border-top:4px solid var(--teal);background:var(--purple);color:#fff;text-align:center;font-size:14px}
+</style>
+<footer class="ftr">إعداد: قسم الجودة — فريق نجاح العملاء | رِواء | ديسمبر 2026</footer>
+
+<script>
+{
+const SHEET='https://docs.google.com/spreadsheets/d/1rnUH9_MxW3TWzqNzVJdiSH9AE3U1gHnpN2uBnJBQFGA/edit?gid=0#gid=0&range=A31:A34';
+const P={
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+ x:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ no:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/>',
+ msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ swap:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const DOCS=['خطاب رسمي موثّق من الغرفة التجارية باسم صاحب النشاط أو من ينوب عنه (بالنص المعتمد).','نسخة من السجل التجاري.'];
+const ALT=['تعديل أو حذف المنتجات يدويًا.','إرجاع الفواتير يدويًا من قائمة الفواتير.'];
+
+const N={
+ c1q1:{k:'q',ic:'help',title:'هل الحساب جديد ولم يتم إصدار أي فاتورة مبيعات؟',yes:'c1a',no:'c1q2'},
+ c1a:{k:'ok',ic:'ok',title:'تصفير الحساب مباشرة دون خطاب رسمي',items:['يتم تصفير الحساب مباشرة دون الحاجة إلى خطاب رسمي.','رفع تذكرة إلى فريق الدعم الفني مع توضيح أن الحساب لا يحتوي على أي فواتير مبيعات.']},
+ c1q2:{k:'q',ic:'help',title:'هل الفواتير الصادرة تجريبية وبأعداد قليلة؟',hint:'«لا» = عدد الفواتير مرتفع أو يتجاوز حدًا معينًا.',yes:'c1s',no:'c1stop'},
+ c1s:{k:'step',ic:'info',title:'اعرض البدائل على العميل أولًا',items:['توجيه العميل إلى خيار إرجاع الفواتير يدويًا من خلال قائمة الفواتير في النظام.','يمكنه أيضًا حذف المنتجات أو تعديلها حسب الحاجة.'],next:'c1q3'},
+ c1q3:{k:'q',ic:'help',title:'هل رفض العميل هذه البدائل؟',yes:'c1docs',no:'c1alt'},
+ c1alt:{k:'ok',ic:'ok',title:'يكمل العميل بالبدائل المتاحة',items:['يُرجع العميل الفواتير يدويًا من قائمة الفواتير، ويحذف المنتجات أو يعدّلها حسب حاجته، دون رفع طلب تصفير.']},
+ c1docs:{k:'docs',ic:'file',title:'طلب المستندات ورفع التذكرة',warn:'تنبيه العميل أن تصفير الحساب يعني حذفًا نهائيًا ولا يمكن استرداد البيانات بعده.',docs:DOCS,items:['رفع التذكرة للدعم الفني.'],reply:'حذف البيانات فقط: فترة التجربة'},
+ c1stop:{k:'stop',ic:'x',title:'رفض طلب الحذف',items:['يتم رفض طلب الحذف والرد على العميل بأن حذف البيانات غير مسموح به نظاميًا وفقًا لتعليمات هيئة الزكاة والضريبة والجمارك.'],alt:ALT},
+ c2s:{k:'step',ic:'info',title:'اسأل العميل عن سبب طلب تغيير الإيميل',items:['وثّق ما إذا أفاد بوجود خطأ في البريد الإلكتروني الحالي.','تحقّق من طبيعة الخطأ: هل هو خطأ جزئي، أم أن البريد الجديد مختلف تمامًا عن المسجّل حاليًا؟'],next:'c2q1'},
+ c2q1:{k:'q',ic:'help',title:'هل الخطأ فقط في الجزء بعد علامة @؟',hint:'مثال: gmal بدلًا من gmail. «لا» = البريد الجديد مختلف كليًا.',yes:'c2a',no:'c2docs'},
+ c2a:{k:'ok',ic:'ok',title:'تغيير الإيميل مباشرة دون مستندات',items:['يتم رفع التذكرة لفريق الدعم الفني ليتم تغيير البريد الإلكتروني مباشرة دون الحاجة لأي مستندات أو خطاب رسمي.']},
+ c2docs:{k:'docs',ic:'file',title:'البريد مختلف كليًا: طلب المستندات',docs:DOCS,items:['توضيح للعميل أن البيانات لن تُحذف، وأن العملية تشمل فقط تحديث البريد الإلكتروني.','رفع تذكرة لقسم الدعم الفني مرفقة بجميع المستندات المطلوبة، موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل بدون حذف بيانات الحساب'},
+ c3q1:{k:'q',ic:'help',title:'هل الحساب جديد بلا فواتير مبيعات، أو فواتيره تجريبية وبأعداد قليلة؟',hint:'«لا» = عدد الفواتير مرتفع أو يتجاوز حدًا معينًا.',yes:'c3docs',no:'c3stop'},
+ c3docs:{k:'docs',ic:'file',title:'طلب المستندات ورفع التذكرة',docs:DOCS,items:['رفع التذكرة للدعم الفني موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل مع حذف بيانات الحساب'},
+ c3stop:{k:'stop',ic:'x',title:'رفض طلب الحذف',items:['يتم رفض طلب الحذف والرد على العميل بأن حذف البيانات غير مسموح به نظاميًا وفقًا لتعليمات هيئة الزكاة والضريبة والجمارك.'],alt:ALT.concat('إمكانية تغيير الإيميل فقط بدون حذف البيانات كما في الحالة الثانية.'),link:['#case2','الانتقال إلى مسار الحالة الثانية']},
+ inv:{k:'stop',ic:'x',title:'لا يمكن تعديل أو حذف فاتورة البيع بعد إصدارها',items:['وفق متطلبات هيئة الزكاة والضريبة والجمارك.','في حال وجود خطأ في الفاتورة: إرجاع الفاتورة ثم إصدار فاتورة جديدة بالبيانات الصحيحة.'],reply:'حذف الفواتير'}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+
+function card(n){
+  let h=`<div class="n ${n.k}"><h3 class="cairo">${ic(n.ic)}<span>${esc(n.title)}</span></h3>`;
+  if(n.hint)h+=`<p class="hint">${esc(n.hint)}</p>`;
+  if(n.warn)h+=`<div class="lbl" style="color:var(--red)">${ic('alert')}تنبيه</div><p style="margin:0;font-size:15px">${esc(n.warn)}</p>`;
+  if(n.docs)h+=`<div class="lbl">${ic('file')}المستندات المطلوبة</div><div class="docsbox"><ol>${li(n.docs)}</ol></div>`;
+  if(n.items)h+=(n.docs||n.warn?`<div class="lbl">${ic('ticket')}الإجراء</div>`:'')+`<ul>${li(n.items)}</ul>`;
+  if(n.alt)h+=`<div class="lbl">${ic('info')}البدائل الممكنة للعميل</div><ul>${li(n.alt)}</ul>`;
+  if(n.link)h+=`<a class="link" href="${n.link[0]}">${ic('swap')}${esc(n.link[1])}</a>`;
+  if(n.reply)h+=`<a class="qr" href="${SHEET}" target="_blank" rel="noopener">${ic('msg')}<span>رد سريع: اكتب <kbd>/</kbd> وابحث عن <b>${esc(n.reply)}</b></span>${ic('ext')}</a>`;
+  return h+'</div>';
+}
+function tree(id){
+  const n=N[id];
+  if(n.k==='q')return card(n)+`<div class="br"><div class="b"><span class="tag yes">${ic('check')}نعم</span>${tree(n.yes)}</div><div class="b"><span class="tag no">${ic('no')}لا</span>${tree(n.no)}</div></div>`;
+  if(n.next)return card(n)+`<div class="down"></div>`+tree(n.next);
+  return card(n);
+}
+document.querySelectorAll('.tree').forEach(t=>{t.innerHTML=tree(t.dataset.root)});
+}
+</script>
+</body>
+</html>
