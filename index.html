@@ -57,6 +57,10 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .rules{background:var(--panel);border:1px solid var(--line);border-inline-start:5px solid var(--amber);border-radius:14px;padding:18px 20px}
 .rules ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
 .rules li::marker{color:var(--amber);font-weight:700}
+.tkrule{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--red-l);border:1px solid var(--red)}
+.tkrule>svg{color:var(--red);margin-top:4px}
+.tkrule b{font-family:Cairo,sans-serif;color:var(--red)}
+.tkrule ul{margin:4px 0 0;padding-inline-start:20px;display:grid;gap:4px}
 .qrbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--teal-l);color:var(--teal-d)}
 .qrbanner p{margin:0;flex:1 1 280px;color:var(--ink)}
 .qrbanner b{font-family:Cairo,sans-serif;color:var(--teal-d)}
@@ -72,6 +76,15 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
     <li>يجب التأكد من وضوح كود الهيئة في الخطاب، بحيث يكون مقروءًا بوضوح.</li>
     <li>يجب التحقق من أن البريد الإلكتروني الجديد غير مستخدم مسبقًا في المنصة، وتحديدًا غير مسجل كمستخدم.</li>
   </ol></div>
+  <div class="tkrule">
+    <svg class="i" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 11v2"/><path d="M13 17v2"/></svg>
+    <div><b>متى تُرفع التذكرة للدعم الفني؟</b>
+    <ul>
+      <li>بعد التحقق من الاحتمالات الموضّحة في مسار الحالة وتوضيحها للعميل.</li>
+      <li>بعد توضيح موضوع الخطاب للعميل، واستلامه منه ومراجعته.</li>
+      <li>لا تُرفع أي تذكرة غير مكتملة أو ناقصة للدعم الفني.</li>
+    </ul></div>
+  </div>
 </section>
 
 <style>
@@ -94,6 +107,10 @@ a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .qr b{font-family:Cairo,sans-serif;color:var(--teal-d)}
 .qr svg{width:17px;height:17px}
 kbd{display:inline-block;min-width:24px;text-align:center;padding:0 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--panel);color:var(--ink);font:600 14px/1.5 system-ui,sans-serif;direction:ltr}
+.tk{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--pur-l);color:var(--pur-t);font-size:14px;font-weight:600;text-decoration:none}
+.tk:hover{background:var(--purple);color:#fff}
+.tk svg{width:17px;height:17px}
+.crm{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--pur-t)}
 /* الوصلات */
 .down{width:2px;height:22px;background:var(--line);margin:0 auto}
@@ -151,6 +168,7 @@ kbd{display:inline-block;min-width:24px;text-align:center;padding:0 6px;border-r
 
 <script>
 {
+const TK='https://docs.google.com/spreadsheets/d/1ehWgFRmtbLnx68rvQSopZ806ISkBHpH9ZkgUF77r8Hw/edit?gid=0#gid=0&range=';
 const SHEET='https://docs.google.com/spreadsheets/d/1rnUH9_MxW3TWzqNzVJdiSH9AE3U1gHnpN2uBnJBQFGA/edit?gid=0#gid=0&range=A31:A34';
 const P={
  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
@@ -172,7 +190,7 @@ const ALT=['تعديل أو حذف المنتجات يدويًا.','إرجاع �
 
 const N={
  c1q1:{k:'q',ic:'help',title:'هل الحساب جديد ولم يتم إصدار أي فاتورة مبيعات؟',yes:'c1a',no:'c1q2'},
- c1a:{k:'ok',ic:'ok',title:'تصفير الحساب مباشرة دون خطاب رسمي',items:['يتم تصفير الحساب مباشرة دون الحاجة إلى خطاب رسمي.','رفع تذكرة إلى فريق الدعم الفني مع توضيح أن الحساب لا يحتوي على أي فواتير مبيعات.']},
+ c1a:{k:'ok',ic:'ok',title:'تصفير الحساب مباشرة دون خطاب رسمي',items:['يتم تصفير الحساب مباشرة دون الحاجة إلى خطاب رسمي.','رفع تذكرة إلى فريق الدعم الفني مع توضيح أن الحساب لا يحتوي على أي فواتير مبيعات.'],tk:'F173'},
  c1q2:{k:'q',ic:'help',title:'هل الفواتير الصادرة تجريبية وبأعداد قليلة؟',hint:'«لا» = عدد الفواتير مرتفع أو يتجاوز حدًا معينًا.',yes:'c1s',no:'c1stop'},
  c1s:{k:'step',ic:'info',title:'اعرض البدائل على العميل أولًا',items:['توجيه العميل إلى خيار إرجاع الفواتير يدويًا من خلال قائمة الفواتير في النظام.','يمكنه أيضًا حذف المنتجات أو تعديلها حسب الحاجة.'],next:'c1q3'},
  c1q3:{k:'q',ic:'help',title:'هل رفض العميل هذه البدائل؟',yes:'c1docs',no:'c1alt'},
@@ -181,10 +199,10 @@ const N={
  c1stop:{k:'stop',ic:'x',title:'رفض طلب الحذف',items:['يتم رفض طلب الحذف والرد على العميل بأن حذف البيانات غير مسموح به نظاميًا وفقًا لتعليمات هيئة الزكاة والضريبة والجمارك.'],alt:ALT},
  c2s:{k:'step',ic:'info',title:'اسأل العميل عن سبب طلب تغيير الإيميل',items:['وثّق ما إذا أفاد بوجود خطأ في البريد الإلكتروني الحالي.','تحقّق من طبيعة الخطأ: هل هو خطأ جزئي، أم أن البريد الجديد مختلف تمامًا عن المسجّل حاليًا؟'],next:'c2q1'},
  c2q1:{k:'q',ic:'help',title:'هل الخطأ فقط في الجزء بعد علامة @؟',hint:'مثال: gmal بدلًا من gmail. «لا» = البريد الجديد مختلف كليًا.',yes:'c2a',no:'c2docs'},
- c2a:{k:'ok',ic:'ok',title:'تغيير الإيميل مباشرة دون مستندات',items:['يتم رفع التذكرة لفريق الدعم الفني ليتم تغيير البريد الإلكتروني مباشرة دون الحاجة لأي مستندات أو خطاب رسمي.']},
- c2docs:{k:'docs',ic:'file',title:'البريد مختلف كليًا: طلب المستندات',docs:DOCS,items:['توضيح للعميل أن البيانات لن تُحذف، وأن العملية تشمل فقط تحديث البريد الإلكتروني.','رفع تذكرة لقسم الدعم الفني مرفقة بجميع المستندات المطلوبة، موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل بدون حذف بيانات الحساب'},
+ c2a:{k:'ok',ic:'ok',title:'تغيير الإيميل مباشرة دون مستندات',items:['يتم رفع التذكرة لفريق الدعم الفني ليتم تغيير البريد الإلكتروني مباشرة دون الحاجة لأي مستندات أو خطاب رسمي.'],tk:'F174',crm:1},
+ c2docs:{k:'docs',ic:'file',title:'البريد مختلف كليًا: طلب المستندات',docs:DOCS,items:['توضيح للعميل أن البيانات لن تُحذف، وأن العملية تشمل فقط تحديث البريد الإلكتروني.','رفع تذكرة لقسم الدعم الفني مرفقة بجميع المستندات المطلوبة، موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل بدون حذف بيانات الحساب',tk:'F174',crm:1},
  c3q1:{k:'q',ic:'help',title:'هل الحساب جديد بلا فواتير مبيعات، أو فواتيره تجريبية وبأعداد قليلة؟',hint:'«لا» = عدد الفواتير مرتفع أو يتجاوز حدًا معينًا.',yes:'c3docs',no:'c3stop'},
- c3docs:{k:'docs',ic:'file',title:'طلب المستندات ورفع التذكرة',docs:DOCS,items:['رفع التذكرة للدعم الفني موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل مع حذف بيانات الحساب'},
+ c3docs:{k:'docs',ic:'file',title:'طلب المستندات ورفع التذكرة',docs:DOCS,items:['رفع التذكرة للدعم الفني موضّح فيها الإيميل القديم والجديد كتابةً.'],reply:'تغيير الإيميل مع حذف بيانات الحساب',tk:'F175',crm:1},
  c3stop:{k:'stop',ic:'x',title:'رفض طلب الحذف',items:['يتم رفض طلب الحذف والرد على العميل بأن حذف البيانات غير مسموح به نظاميًا وفقًا لتعليمات هيئة الزكاة والضريبة والجمارك.'],alt:ALT.concat('إمكانية تغيير الإيميل فقط بدون حذف البيانات كما في الحالة الثانية.'),link:['#case2','الانتقال إلى مسار الحالة الثانية']},
  inv:{k:'stop',ic:'x',title:'لا يمكن تعديل أو حذف فاتورة البيع بعد إصدارها',items:['وفق متطلبات هيئة الزكاة والضريبة والجمارك.','في حال وجود خطأ في الفاتورة: إرجاع الفاتورة ثم إصدار فاتورة جديدة بالبيانات الصحيحة.'],reply:'حذف الفواتير'}
 };
@@ -198,6 +216,8 @@ function card(n){
   if(n.docs)h+=`<div class="lbl">${ic('file')}المستندات المطلوبة</div><div class="docsbox"><ol>${li(n.docs)}</ol></div>`;
   if(n.items)h+=(n.docs||n.warn?`<div class="lbl">${ic('ticket')}الإجراء</div>`:'')+`<ul>${li(n.items)}</ul>`;
   if(n.alt)h+=`<div class="lbl">${ic('info')}البدائل الممكنة للعميل</div><ul>${li(n.alt)}</ul>`;
+  if(n.tk)h+=`<a class="tk" href="${TK+n.tk}" target="_blank" rel="noopener">${ic('ticket')}<span>تفاصيل التذكرة التي تُرفع للدعم الفني</span>${ic('ext')}</a>`;
+  if(n.crm)h+=`<div class="crm">بعدها يرفع موظف الدعم الفني تذكرة لفريق CRM لتغيير إيميل العميل داخليًا لدينا.<a class="tk" href="${TK}F440" target="_blank" rel="noopener">${ic('ticket')}<span>تفاصيل تذكرة فريق CRM</span>${ic('ext')}</a></div>`;
   if(n.link)h+=`<a class="link" href="${n.link[0]}">${ic('swap')}${esc(n.link[1])}</a>`;
   if(n.reply)h+=`<a class="qr" href="${SHEET}" target="_blank" rel="noopener">${ic('msg')}<span>رد سريع: اكتب <kbd>/</kbd> وابحث عن <b>${esc(n.reply)}</b></span>${ic('ext')}</a>`;
   return h+'</div>';
